@@ -61,7 +61,7 @@ mesh 配网脚本之间如何配合，以及已经踩过并修掉的设备/系�
 Phase 1（仍处于 `192.168.1.1`）：
 - `radio0` ch1 HT20 country SG：2.4G AP（同 SSID/PSK）+ 2.4G STA（`sta_radio0`，`wwan`），可选固定连主路由 2.4G BSSID（`--uplink-bssid`，不指定则不固定）；STA MAC 由 LAN MAC 确定性派生（本地管理位 + 末字节 +2），便于提前在主路由做静态绑定；
 - `radio1` ch36 VHT80：5G AP（默认 `<ssid>_5G`）；5G STA 禁用；
-- `wwan` DHCP，DNS `1.1.1.1`/`8.8.8.8`；LAN DHCP 关闭（`ignore=1`，dhcpv4/dhcpv6/ra/ndp disabled）；`wwan` 放入 lan firewall zone（无 NAT）；时区 `SGT-8`，NTP 走 `wwan`；
+- `wwan` DHCP，DNS `8.8.8.8`/`8.8.4.4`（Google DNS）；LAN DHCP 关闭（`ignore=1`，dhcpv4/dhcpv6/ra/ndp disabled）；`wwan` 放入 lan firewall zone（无 NAT）；时区 `SGT-8`，NTP 走 `wwan`；
 - 等设备能经 2.4G 上行 ping 通 `8.8.8.8`；
 - 安装 `relayd`、`luci-proto-relay`、`ip-full`。
 

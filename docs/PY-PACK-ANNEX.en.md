@@ -94,7 +94,7 @@ Phase 1 (still on `192.168.1.1`):
   created;
 - `radio1` ch36 VHT80: 5G AP `<ssid>_5G`; 5G STA
   disabled;
-- `wwan` DHCP with public DNS `1.1.1.1`/`8.8.8.8`; LAN DHCP server disabled
+- `wwan` DHCP with Google DNS `8.8.8.8`/`8.8.4.4`; LAN DHCP server disabled
   (`ignore=1`, dhcpv4/dhcpv6/ra/ndp disabled); `wwan` moved into the LAN
   firewall zone (no NAT); timezone `SGT-8`, NTP via `wwan`;
 - waits until the device can ping `8.8.8.8` through the 2.4G uplink;

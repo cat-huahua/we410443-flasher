@@ -82,7 +82,7 @@ while true; do
 \tfi
 \tinet_ok=0
 \tgw_ok=0
-\tping -c 1 -W 1 1.1.1.1 >/dev/null 2>&1 && inet_ok=1
+\tping -c 1 -W 1 8.8.8.8 >/dev/null 2>&1 && inet_ok=1
 \tping -c 1 -W 1 @GW@ >/dev/null 2>&1 && gw_ok=1
 \tif [ "$inet_ok" = 1 ]; then
 \t\tset_led 0 0 1
@@ -228,8 +228,8 @@ def main(argv: list[str] | None = None) -> int:
         "uci set network.wwan.proto='dhcp'",
         "uci set network.wwan.peerdns='0'",
         "uci -q delete network.wwan.dns || true",
-        "uci add_list network.wwan.dns='1.1.1.1'",
         "uci add_list network.wwan.dns='8.8.8.8'",
+        "uci add_list network.wwan.dns='8.8.4.4'",
         # disable local DHCP server on lan
         "uci set dhcp.lan.ignore='1'",
         "uci set dhcp.lan.dhcpv4='disabled'",
