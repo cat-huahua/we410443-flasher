@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+*.spec
+images/
+*.bin
+we410443-backups/
+local_wifi.json
