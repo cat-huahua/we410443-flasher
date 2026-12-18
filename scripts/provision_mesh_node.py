@@ -277,17 +277,29 @@ def main(argv: list[str] | None = None) -> int:
     # wget's TLS verification fail; retry while forcing/awaiting a clock sync.
     last = ""
     for attempt in range(1, 13):
-        rc, out, err = ssh.exec_text(
-            "apk update >/dev/null 2>&1; "
-            "apk add relayd luci-proto-relay ip-full 2>&1",
-            timeout=120)
+        try:
+            rc, out, err = ssh.exec_text(
+                "apk update >/dev/null 2>&1; "
+                "apk add relayd luci-proto-relay ip-full 2>&1",
+                timeout=180)
+        except SSHError as e:
+            rc, out, err = 1, "", str(e)
         if rc == 0:
-            break
-        last = (out + " " + err).strip()[-300:]
+            _, chk, _ = ssh.exec_text(
+                "test -x /usr/sbin/relayd && "
+                "test -x /usr/libexec/ip-full && echo PKG_OK", timeout=15)
+            if "PKG_OK" in chk:
+                break
+            last = f"apk 返回 0 但软件未安装: {(out + ' ' + err).strip()[-200:]}"
+        else:
+            last = (out + " " + err).strip()[-300:]
         print(f"apk 安装失败（可能时钟未同步），重试 {attempt}/12…")
-        ssh.exec_text(
-            "ntpd -n -q -p 162.159.200.1 -p 216.239.35.0 "
-            ">/dev/null 2>&1 || true", timeout=30)
+        try:
+            ssh.exec_text(
+                "ntpd -n -q -p 162.159.200.1 -p 216.239.35.0 "
+                ">/dev/null 2>&1 || true", timeout=30)
+        except SSHError:
+            pass
         time.sleep(5)
     else:
         raise RuntimeError(f"apk add relayd failed: {last}")
