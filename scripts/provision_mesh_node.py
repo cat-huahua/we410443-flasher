@@ -350,14 +350,18 @@ def main(argv: list[str] | None = None) -> int:
         "if ! grep -q mesh-return-rule /etc/rc.local; then\n"
         "  sed -i '/^exit 0/d' /etc/rc.local\n"
         "  cat >> /etc/rc.local <<'EOF'\n"
-        "# mesh-return-rule\n"
+        "# mesh-return-rule (AP clients via 16800, upstream hosts via 16801)\n"
         f"ip rule add from {args.ip} lookup 16800 pref 3 2>/dev/null\n"
-        f"ip rule add from {brlan_ip} lookup 16800 pref 3 2>/dev/null\n"
+        f"ip rule add from {args.ip} lookup 16801 pref 4 2>/dev/null\n"
+        f"ip rule add from {brlan_ip} lookup 16800 pref 5 2>/dev/null\n"
+        f"ip rule add from {brlan_ip} lookup 16801 pref 6 2>/dev/null\n"
         "exit 0\n"
         "EOF\n"
         "fi\n"
         f"ip rule add from {args.ip} lookup 16800 pref 3 2>/dev/null || true\n"
-        f"ip rule add from {brlan_ip} lookup 16800 pref 3 2>/dev/null || true\n"
+        f"ip rule add from {args.ip} lookup 16801 pref 4 2>/dev/null || true\n"
+        f"ip rule add from {brlan_ip} lookup 16800 pref 5 2>/dev/null || true\n"
+        f"ip rule add from {brlan_ip} lookup 16801 pref 6 2>/dev/null || true\n"
     )
     run(ssh, rc_local)
     run(ssh, "/etc/init.d/relayd enable")
