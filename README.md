@@ -68,6 +68,25 @@ LuCI（root 初始空密码，请尽快在 System → Administration → Router 
 bank B**，所以刷完后 flash 上没有原厂双系统 fallback，恢复只能靠本工具事先
 保存的 32 MiB 整片备份（或 SPI/UART 重刷）。工具会在刷写前强制备份。
 
+## ✅ 状态：全部完成并固化（2026-12-21）
+
+802.11s Mesh 方案已在 **R7800 + 3× WE410443** 上完成部署、测试并固化：
+
+- **全部硬件射频同时工作**：每台设备 5G radio = `5G AP + 802.11s SAE mesh`，
+  2.4G radio = `2.4G AP`；所有接口桥接进 `br-lan`，无 relayd / 无 STA 上行
+- **Mesh 拓扑验证通过**：4 台设备两两 `mesh plink: ESTAB`，5G 链路
+  585–1560 Mbps
+- **全部 8 个 AP 验证通过**（4 台设备 × 5G/2.4G）：逐一二层客户端测试
+  DHCP、DNS、HTTP、局域网访问全部正常
+- **ESP32 / 2.4G-only 设备可用**：所有 2.4G AP 为 `802.11b/g/n HT20`、
+  WPA2-PSK / CCMP、PMF 关闭、SSID 正常广播，信道 1/6，已有 2.4G 客户端
+  在线
+- **配置已固化**：标准配置以 `scripts/provision_mesh_80211s.py` 和
+  `docs/MESH-80211S.md` / `.en.md` 为准；真实 SSID/密码/Mesh key 只在本地
+  配置文件，不进入 git
+- 注意：AP 和 mesh 共用同一 5G radio，改配置后建议完整重启（或 R7800 单独
+  重启 radio0），不要只做 `wifi reload`
+
 ## 推荐方案：802.11s 无线 Mesh（所有射频同时 AP + Mesh）
 
 比 relayd 更简单干净的纯二层 Mesh：R7800（OpenWrt 根节点）和所有 WE410443

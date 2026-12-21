@@ -81,6 +81,27 @@ overlay and erases vendor bank B**, so after flashing there is no vendor
 dual-boot fallback in flash; recovery relies on the full 32 MiB backup saved
 before flashing (or SPI/UART reflashing). The tool always backs up first.
 
+## ✅ Status: all done and frozen (2026-12-21)
+
+The 802.11s mesh plan has been deployed, tested and frozen on **R7800 +
+3× WE410443**:
+
+- **Every radio is active**: 5G radio = `5G AP + 802.11s SAE mesh`, 2.4G
+  radio = `2.4G AP`; all interfaces bridged in `br-lan` (no relayd, no STA
+  uplink)
+- **Mesh verified**: all 4 devices have `mesh plink: ESTAB` peers; 5G links
+  run at 585–1560 Mbps
+- **All 8 APs verified** (4 devices × 5G/2.4G): per-AP L2 client tests passed
+  for DHCP, DNS, HTTP and LAN access
+- **ESP32 / 2.4G-only compatible**: every 2.4G AP is `802.11b/g/n HT20`,
+  WPA2-PSK/CCMP, PMF disabled, SSID broadcast, channels 1/6; 2.4G clients are
+  already connected
+- **Frozen**: canonical config is `scripts/provision_mesh_80211s.py` and
+  `docs/MESH-80211S.en.md` / `MESH-80211S.md`; real SSID/PSK/mesh key stay
+  in the local config file and never enter git
+- Caveat: AP and mesh share the same 5G radio; after config changes do a full
+  reboot (or bounce radio0 on R7800) instead of only `wifi reload`
+
 ## Recommended: 802.11s wireless mesh (all radios AP + mesh)
 
 A cleaner Layer-2 mesh: on each R7800 (OpenWrt root) and WE410443 node the 5G
