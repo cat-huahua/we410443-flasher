@@ -68,7 +68,26 @@ LuCI（root 初始空密码，请尽快在 System → Administration → Router 
 bank B**，所以刷完后 flash 上没有原厂双系统 fallback，恢复只能靠本工具事先
 保存的 32 MiB 整片备份（或 SPI/UART 重刷）。工具会在刷写前强制备份。
 
-## 把新设备接入家里的 Wi-Fi/路由器（relayd 同网段中继）
+## 推荐方案：802.11s 无线 Mesh（所有射频同时 AP + Mesh）
+
+比 relayd 更简单干净的纯二层 Mesh：R7800（OpenWrt 根节点）和所有 WE410443
+节点的 5G 射频**同时**跑 `5G AP + 802.11s mesh`，2.4G 射频跑 `2.4G AP`；全部
+接口桥接进同一个 `br-lan`，不用 relayd / STA 上行。所有节点都广播 2.4G 和
+5G 两个 SSID，客户端连任意节点都能通过主路由拿 DHCP/DNS/NAT。
+
+详细拓扑、根节点和节点配置命令见：
+[docs/MESH-80211S.md](docs/MESH-80211S.md) (English:
+[docs/MESH-80211S.en.md](docs/MESH-80211S.en.md))。
+
+```sh
+# WE410443 节点（R7800 根节点用 --role root，见文档）
+python3 scripts/provision_mesh_80211s.py --role node \
+  --host 192.168.1.1 --lan-ip 192.168.1.25/24 --gateway 192.168.1.1 \
+  --ssid MyHome --ssid5g MyHome_5G --key 'wifi-password' \
+  --mesh-id mesh-backhaul --mesh-key '<same-mesh-key>'
+```
+
+## 备选方案：把新设备接入家里的 Wi-Fi/路由器（relayd 同网段中继）
 
 ### 一键刷机 + mesh（flashing pack）
 
@@ -139,7 +158,8 @@ macOS）。
 - `flasher/image.py` — OpenWrt 镜像下载/校验、U-Boot env 修补
 - `flasher/workflow.py` — 完整刷写流程
 - `scripts/flash_and_provision.py` — 一键刷机 + mesh 配网 CLI（flashing pack）
-- `scripts/provision_mesh_node.py` — relayd mesh 节点配网
+- `scripts/provision_mesh_node.py` — relayd mesh 节点配网（备选）
+- `scripts/provision_mesh_80211s.py` — 802.11s Mesh（5G AP+Mesh、2.4G AP）配网
 - `scripts/README.md` — 脚本中英文使用说明
 - `tests/` — 单元测试（DHCP/DNS/NTP/ACS/env/镜像校验）
 - `docs/PY-PACK-ANNEX.md` / `docs/PY-PACK-ANNEX.en.md` — Python 刷机包附录（中/英）
@@ -147,6 +167,8 @@ macOS）。
 ## 文档
 
 - [English README](README.en.md)
+- [802.11s Mesh 方案（中文）](docs/MESH-80211S.md)
+- [802.11s Mesh plan (English)](docs/MESH-80211S.en.md)
 - [Python 刷机包附录（中文）](docs/PY-PACK-ANNEX.md)
 - [Python pack appendix (English)](docs/PY-PACK-ANNEX.en.md)
 - [scripts 使用说明](scripts/README.md)

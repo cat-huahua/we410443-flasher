@@ -81,7 +81,26 @@ overlay and erases vendor bank B**, so after flashing there is no vendor
 dual-boot fallback in flash; recovery relies on the full 32 MiB backup saved
 before flashing (or SPI/UART reflashing). The tool always backs up first.
 
-## One-shot flashing pack (flash + mesh provisioning)
+## Recommended: 802.11s wireless mesh (all radios AP + mesh)
+
+A cleaner Layer-2 mesh: on each R7800 (OpenWrt root) and WE410443 node the 5G
+radio runs `5G AP + 802.11s mesh` simultaneously and the 2.4G radio runs
+`2.4G AP`; all interfaces are bridged into `br-lan` (no relayd / STA uplink).
+Every node broadcasts both SSIDs and clients get DHCP/DNS/NAT from the main
+router through the mesh.
+
+See [docs/MESH-80211S.en.md](docs/MESH-80211S.en.md) (中文:
+[docs/MESH-80211S.md](docs/MESH-80211S.md)) for topology and commands.
+
+```sh
+# WE410443 node (use --role root for the R7800; see docs)
+python3 scripts/provision_mesh_80211s.py --role node \
+  --host 192.168.1.1 --lan-ip 192.168.1.25/24 --gateway 192.168.1.1 \
+  --ssid MyHome --ssid5g MyHome_5G --key 'wifi-password' \
+  --mesh-id mesh-backhaul --mesh-key '<same-mesh-key>'
+```
+
+## Alternative: one-shot flashing pack (flash + relayd mesh provisioning)
 
 With a factory-firmware device cabled to the PC, a single command flashes
 OpenWrt and configures it as a same-subnet relayd mesh node:
@@ -142,12 +161,15 @@ x86_64 and macOS artifacts on push/manual dispatch.
 - `flasher/` — core Python package (`dhcp.py`, `dns.py`, `ntp.py`, `acs.py`,
   `httpfiles.py`, `platform_net.py`, `sshdev.py`, `image.py`, `workflow.py`)
 - `scripts/flash_and_provision.py` — one-shot flashing pack CLI
-- `scripts/provision_mesh_node.py` — mesh relayd provisioning
+- `scripts/provision_mesh_node.py` — mesh relayd provisioning (alternative)
+- `scripts/provision_mesh_80211s.py` — 802.11s mesh provisioning (5G AP+mesh, 2.4G AP)
 - `tests/` — unit tests (DHCP / DNS / NTP / ACS / env / image validation)
 - `docs/` — appendices and detailed documentation
 
 ## Documentation
 
+- [802.11s Mesh plan (English)](docs/MESH-80211S.en.md)
+- [802.11s Mesh 方案（中文）](docs/MESH-80211S.md)
 - [Python pack appendix (English)](docs/PY-PACK-ANNEX.en.md)
 - [Python 刷机包附录（中文）](docs/PY-PACK-ANNEX.md)
 - [scripts README (English/中文)](scripts/README.md)

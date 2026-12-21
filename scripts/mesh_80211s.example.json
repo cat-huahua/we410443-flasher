@@ -1,0 +1,8 @@
+{
+  "ssid": "Home24",
+  "ssid5g": "Home24_5G",
+  "key": "your-wifi-psk",
+  "mesh_id": "mesh-backhaul",
+  "mesh_key": "put-64-hex-sae-key-here",
+  "country": "SG"
+}

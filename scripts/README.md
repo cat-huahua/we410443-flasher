@@ -1,5 +1,27 @@
 # scripts/ — CLI tools / 命令行脚本
 
+## `provision_mesh_80211s.py` — 802.11s mesh (recommended / 推荐)
+
+**English:** Configure an OpenWrt R7800 (`--role root`) or WE410443
+(`--role node`) for the 802.11s SAE mesh plan: 5G radio runs 5G AP + mesh point
+simultaneously, 2.4G radio runs 2.4G AP, everything bridged into `br-lan` (no
+relayd/STA). The node is rebooted so AP+mesh start cleanly. See
+[../docs/MESH-80211S.en.md](../docs/MESH-80211S.en.md).
+
+```sh
+python3 scripts/provision_mesh_80211s.py --role node \
+  --host 192.168.1.1 --lan-ip 192.168.1.25/24 --gateway 192.168.1.1 \
+  --ssid MyHome --ssid5g MyHome_5G --key 'wifi-password' \
+  --mesh-id mesh-backhaul --mesh-key '<same-mesh-key>'
+# R7800 root: --role root (same mesh-id/mesh-key on all devices)
+# SSID/PSK/mesh settings may also come from ~/.config/we410443-flasher/wifi.json
+```
+
+**中文：** 把 OpenWrt R7800（`--role root`）或 WE410443（`--role node`）配成
+802.11s SAE Mesh：5G 射频同时做 5G AP 和 mesh 点，2.4G 射频做 2.4G AP，全部
+桥接进 `br-lan`（不用 relayd/STA）。脚本写入配置后重启节点。详见
+[../docs/MESH-80211S.md](../docs/MESH-80211S.md)。
+
 ## `flash_and_provision.py` — one-shot flashing pack (flash + mesh)
 
 **English:** Flash a factory WE410443 to OpenWrt and configure it as a
