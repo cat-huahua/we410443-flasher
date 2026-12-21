@@ -1,0 +1,4 @@
+#!/bin/sh
+
+# 802.11s mesh node; relayd removed
+exit 0

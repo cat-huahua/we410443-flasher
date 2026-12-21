@@ -184,6 +184,7 @@ x86_64 and macOS artifacts on push/manual dispatch.
 - `scripts/flash_and_provision.py` — one-shot flashing pack CLI
 - `scripts/provision_mesh_node.py` — mesh relayd provisioning (alternative)
 - `scripts/provision_mesh_80211s.py` — 802.11s mesh provisioning (5G AP+mesh, 2.4G AP)
+- `examples/mesh-80211s/` — sanitized final config examples (R7800 + node)
 - `tests/` — unit tests (DHCP / DNS / NTP / ACS / env / image validation)
 - `docs/` — appendices and detailed documentation
 

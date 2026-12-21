@@ -179,6 +179,7 @@ macOS）。
 - `scripts/flash_and_provision.py` — 一键刷机 + mesh 配网 CLI（flashing pack）
 - `scripts/provision_mesh_node.py` — relayd mesh 节点配网（备选）
 - `scripts/provision_mesh_80211s.py` — 802.11s Mesh（5G AP+Mesh、2.4G AP）配网
+- `examples/mesh-80211s/` — 脱敏后的 R7800 + 节点最终配置示例
 - `scripts/README.md` — 脚本中英文使用说明
 - `tests/` — 单元测试（DHCP/DNS/NTP/ACS/env/镜像校验）
 - `docs/PY-PACK-ANNEX.md` / `docs/PY-PACK-ANNEX.en.md` — Python 刷机包附录（中/英）
